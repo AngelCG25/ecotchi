@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOTCHi - Cuida de tu mascota. Cuida de tu planeta</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER CON LOGO E IDENTIDAD OFICIAL -->
+        <header class="header">
+            <div class="header-top-bar">
+                <span class="badge-tag">CETis No. 026</span>
+                <button type="button" class="btn-ayuda" onclick="abrirTutorial()" title="¿Cómo funciona?">❓ Guía</button>
+            </div>
+            <div class="logo-wrapper">
+                <img src="assets/logo.png" alt="ECOTCHi Logo" class="logo" onerror="this.style.display='none'">
+            </div>
+            <h1>ECOTCHi</h1>
+            <p class="slogan-oficial">Cuida de tu mascota. Cuida de tu planeta</p>
+        </header>
+
+        <!-- 1. PANTALLA DE BIENVENIDA -->
+        <section id="pantalla-bienvenida" class="pantalla activa">
+            <div class="hero-card">
+                <h2>Educación ecológica a través de una mascota virtual</h2>
+                <p>Fomenta hábitos ambientales responsables cuidando a una especie mexicana en peligro de extinción.</p>
+                
+                <div class="feature-pills">
+                    <span class="pill">🍃 Hábitos reales</span>
+                    <span class="pill">🐾 Mascota virtual</span>
+                    <span class="pill">🏆 Retos y puntos</span>
+                </div>
+
+                <p class="subtext">Elige a tu compañero y demuestra cómo cada pequeño cambio cuenta.</p>
+                <button id="btn-comenzar-aventura" class="btn btn-primary">¡Comenzar Aventura!</button>
+            </div>
+        </section>
+
+        <!-- 2. PANTALLA DE REGISTRO E INICIO DE SESIÓN -->
+       <section id="pantalla-auth" class="pantalla">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button type="button" id="tab-login" class="tab-btn activa" onclick="cambiarTabAuth('login')">Iniciar Sesión</button>
+                    <button type="button" id="tab-registro" class="tab-btn" onclick="cambiarTabAuth('registro')">Registrarse</button>
+                </div>
+
+                <form id="form-auth" class="form" novalidate>
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo" required placeholder="estudiante@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" required placeholder="Ingresa tu contraseña">
+                            <button type="button" class="btn-toggle-pass" onclick="alternarVisibilidadPassword('password', this)" aria-label="Mostrar u ocultar contraseña">
+                                👁️
+                            </button>
+                        </div>
+                        <small id="ayuda-password" class="texto-ayuda-pass" style="display: none;">
+                            Mínimo 8 caracteres, 1 mayúscula, 1 número y 1 símbolo.
+                        </small>
+                    </div>
+                    <div class="form-group" id="grupo-repetir-password" style="display: none;">
+                        <label for="repetir-password">Repetir Contraseña</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="repetir-password" placeholder="Confirma tu contraseña">
+                            <button type="button" class="btn-toggle-pass" onclick="alternarVisibilidadPassword('repetir-password', this)" aria-label="Mostrar u ocultar confirmación de contraseña">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="btn-auth-submit" class="btn btn-primary">Entrar a mi cuenta</button>
+                </form>
+                <div id="auth-mensaje" class="mensaje" role="alert"></div>
+            </div>
+        </section>
+
+        <!-- 2.B PANTALLA DE CÓDIGO DE VERIFICACIÓN -->
+        <section id="pantalla-verificacion" class="pantalla">
+            <div class="auth-box">
+                <div class="icono-destacado">📩</div>
+                <h2>Verifica tu Correo</h2>
+                <p class="subtext">Ingresa el código de 6 dígitos que enviamos a tu correo (revisa también tu carpeta de Spam).</p>
+                
+                <form id="form-verificacion" class="form">
+                    <div class="form-group">
+                        <label for="codigo-input">Código de Confirmación</label>
+                        <input type="text" id="codigo-input" placeholder="123456" maxlength="6" class="input-codigo" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirmar y Continuar</button>
+                    <button type="button" class="btn-cancelar" style="width: 100%; margin-top: 8px;" onclick="volverACorregirCorreo()">
+                        ← Corregir correo
+                    </button>
+                </form>
+                <div id="verif-mensaje" class="mensaje" role="alert"></div>
+            </div>
+        </section>
+
+        <!-- 3. PANTALLA DE SELECCIÓN DE MASCOTA -->
+        <section id="pantalla-seleccion" class="pantalla">
+            <h2>Elige tu Mascota</h2>
+            <p class="section-subtitle">Selecciona la especie mexicana que cuidarás</p>
+
+            <div class="mascotas-grid">
+                <div class="mascota-card" onclick="seleccionarMascota('ajolote')">
+                    <div class="mascota-img-box">
+                        <img src="assets/ajolote.png" alt="Ajolote" onerror="this.style.display='none'">
+                    </div>
+                    <div class="mascota-info">
+                        <h3>Ajolote</h3>
+                        <span class="especie-tag tag-agua">Hábitat: Ecosistema acuático</span>
+                        <p>Símbolo místico de resistencia y regeneración en Xochimilco.</p>
+                    </div>
+                </div>
+
+                <div class="mascota-card" onclick="seleccionarMascota('jaguar')">
+                    <div class="mascota-img-box">
+                        <img src="assets/jaguar.png" alt="Jaguar" onerror="this.style.display='none'">
+                    </div>
+                    <div class="mascota-info">
+                        <h3>Jaguar</h3>
+                        <span class="especie-tag tag-selva">Hábitat: Selva tropical</span>
+                        <p>El felino más imponente y guardián de nuestros bosques.</p>
+                    </div>
+                </div>
+
+                <div class="mascota-card" onclick="seleccionarMascota('vaquita')">
+                    <div class="mascota-img-box">
+                        <img src="assets/vaquita.png" alt="Vaquita Marina" onerror="this.style.display='none'">
+                    </div>
+                    <div class="mascota-info">
+                        <h3>Vaquita Marina</h3>
+                        <span class="especie-tag tag-mar">Hábitat: Golfo de California</span>
+                        <p>La especie marina más amenazada y valiosa del planeta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 PANTALLA: NOMBRAR MASCOTA -->
+        <section id="pantalla-nombre" class="pantalla">
+            <div class="card-panel">
+                <h2>Nombra a tu Mascota</h2>
+                <p class="texto-secundario">Elige un nombre especial antes de evaluar tu impacto ambiental inicial.</p>
+
+                <div class="caja-nombre">
+                    <input type="text" id="input-nombre-mascota" placeholder="Ej. Xochi, Balam, Marina..." maxlength="18">
+                     <small style="display: block; margin-top: 6px; margin-bottom: 12px; font-size: 0.78rem; color: #5b7065; text-align: left;">
+                         * Mínimo 3 letras y máximo 18 letras.
+                     </small>
+                </div>
+
+
+                <button type="button" onclick="continuarACuestionario()" class="btn btn-primary">
+                    Siguiente: Cuestionario Inicial ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. PANTALLA: CUESTIONARIO ECOLÓGICO -->
+        <section id="pantalla-cuestionario" class="pantalla">
+            <div class="card-panel texto-izq">
+                <h2 class="texto-centro">Cuestionario Inicial</h2>
+                <p class="texto-secundario texto-centro">Tus respuestas determinarán tu nivel de impacto ambiental y la salud inicial de tu mascota (hasta 200 HP).</p>
+
+                <div id="preguntas-cuestionario" class="lista-preguntas">
+                    <div class="form-group">
+                        <label for="preg-transporte">1. ¿Cómo te desplazas habitualmente?</label>
+                        <select id="preg-transporte">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Caminando o en bicicleta</option>
+                            <option value="15">Transporte público</option>
+                            <option value="10">Auto compartido</option>
+                            <option value="5">Auto particular</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-basura">2. ¿Separas la basura en tu hogar?</label>
+                        <select id="preg-basura">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Siempre (Orgánica, Inorgánica, Reciclable)</option>
+                            <option value="10">A veces</option>
+                            <option value="0">Nunca</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-agua">3. ¿Usas botella o termo reutilizable para beber agua?</label>
+                        <select id="preg-agua">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Siempre llevo mi termo reutilizable</option>
+                            <option value="10">A veces</option>
+                            <option value="0">Compro botellas desechables</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-energia">4. ¿Desconectas cargadores y aparatos que no estás usando?</label>
+                        <select id="preg-energia">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Sí, evito el consumo en espera</option>
+                            <option value="10">A veces lo olvido</option>
+                            <option value="0">Nunca</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-bolsas">5. Al ir a la tienda, ¿llevas bolsas reutilizables?</label>
+                        <select id="preg-bolsas">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Siempre llevo bolsas de tela</option>
+                            <option value="10">A veces</option>
+                            <option value="0">Uso bolsas de plástico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-ducha">6. ¿Cuánto tiempo tardas en bañarte?</label>
+                        <select id="preg-ducha">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Menos de 5 minutos</option>
+                            <option value="15">Entre 5 y 10 minutos</option>
+                            <option value="5">Más de 10 minutos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-comida">7. ¿Qué haces con la comida que te sobra?</label>
+                        <select id="preg-comida">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">La guardo para después</option>
+                            <option value="15">A veces la aprovecho</option>
+                            <option value="0">Suelo tirarla</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-papel">8. En tus tareas o notas, ¿cómo gestionas el papel?</label>
+                        <select id="preg-papel">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Uso formato digital o papel reciclado</option>
+                            <option value="10">Reutilizo hojas impresas</option>
+                            <option value="0">Uso hojas nuevas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-local">9. ¿Compras alimentos o productos locales/de temporada?</label>
+                        <select id="preg-local">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Sí, prefiero el comercio local</option>
+                            <option value="10">A veces</option>
+                            <option value="0">Casi nunca me fijo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preg-ecologia">10. ¿Participas en reforestaciones, limpieza o talleres ecológicos?</label>
+                        <select id="preg-ecologia">
+                            <option value="" disabled selected>Selecciona una respuesta</option>
+                            <option value="20">Sí, con frecuencia</option>
+                            <option value="10">De vez en cuando</option>
+                            <option value="0">Nunca</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="error-cuestionario" class="alerta-error-wcag" style="display: none;" role="alert">
+                    <span>⚠️</span>
+                    <span>Por favor, responde todas las preguntas antes de continuar.</span>
+                </div>
+
+                <button type="button" id="btn-calcular-cuestionario" onclick="validarCuestionario()" class="btn btn-primary">
+                    Calcular Impacto y Comenzar
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. PANTALLA DASHBOARD PRINCIPAL -->
+        <section id="pantalla-dashboard" class="pantalla">
+            <div class="dashboard-card">
+                <div class="dash-topbar">
+                    <span id="dash-usuario-correo" class="correo-pill">usuario@ecotchi.mx</span>
+                    <button type="button" id="btn-abrir-admin" onclick="abrirPanelAdmin()" style="display: none; background: #1e293b; color: #fff; border: none; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">
+                     🛡️ Panel Admin
+                    </button>
+                    <span id="dash-eco-puntos" class="badge-puntos">🪙 0 Pts</span>
+                </div>
+
+                <div class="mascota-banner">
+                    <div class="mascota-banner-header">
+                        <div class="texto-izq">
+                            <div class="nombre-row">
+                                <h2 id="dash-mascota-nombre">Mi Mascota</h2>
+                                <button type="button" class="btn-icon-mini" onclick="editarNombreMascota()" title="Renombrar mascota">✏️</button>
+                            </div>
+                            <span id="dash-mascota-habitat" class="habitat-sub">Hábitat: Ecosistema acuático</span>
+                        </div>
+                        <span id="dash-mascota-nivel" class="badge-nivel">Nivel 1</span>
+                    </div>
+
+                    <div class="habitat-card">
+                        <span class="deco-emoji d1">🌿</span>
+                        <span class="deco-emoji d2">✨</span>
+                        <span class="deco-emoji d3">🌸</span>
+                        <span class="deco-emoji d4">🍃</span>
+                        <img id="dash-mascota-img" src="assets/ajolote.png" alt="Mascota" class="mascota-animada">
+                    </div>
+
+                    <p id="dash-mascota-estado" class="estado-texto">✨ ¡Súper radiante y llena de energía!</p>
+
+                    <div class="hp-box">
+                        <div class="hp-labels">
+                            <span>❤️ Salud (HP)</span>
+                            <span id="dash-hp-texto">0 / 200</span>
+                        </div>
+                        <div class="hp-track">
+                            <div id="dash-hp-barra" class="hp-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acciones-grid">
+                    <div class="acciones-secundarias">
+                        <button type="button" class="btn-sec btn-tienda" onclick="abrirTienda()">
+                            🛒 Tienda Eco
+                        </button>
+                        <button type="button" class="btn-sec btn-arcade" onclick="irAJuegos()">
+                            🎮 Eco Arcade
+                        </button>
+                        <button type="button" class="btn-sec btn-retos" onclick="irARetos()">
+                            🏆 Retos
+                        </button>
+                        <button type="button" class="btn-sec btn-comunidad" onclick="irAComunidad()">
+                            🌍 Comunidad
+                        </button>
+                </div>
+
+                <!-- Módulo de Reportes: Estadísticas de Impacto Ambiental -->
+                <div class="reportes-card">
+                    <div class="section-header-row">
+                        <h3>📊 Estadísticas de Mejora</h3>
+                        <span id="rep-nivel-impacto" class="tag-impacto">Impacto: Bajo</span>
+                    </div>
+                    <div class="kpis-grid">
+                        <div class="kpi-item">
+                            <span id="rep-total-acciones" class="kpi-valor">0</span>
+                            <span class="kpi-label">Hábitos registrados</span>
+                        </div>
+                        <div class="kpi-item">
+                            <span id="rep-hp-ganado" class="kpi-valor">+0</span>
+                            <span class="kpi-label">HP recuperado</span>
+                        </div>
+                    </div>
+                    <div class="comparativa-row">
+                        <span class="comparativa-titulo">Progreso semanal (HP por día):</span>
+                        <span id="rep-comparativa-semanal" class="comparativa-badge">Esta semana: 0 HP</span>
+                    </div>
+                    <div class="grafica-semanal" aria-label="Actividad semanal">
+                        <div class="barra-dia" data-dia="0"><div class="bar-fill" id="barra-dia-0" style="height: 10%;"></div><span>L</span></div>
+                        <div class="barra-dia" data-dia="1"><div class="bar-fill" id="barra-dia-1" style="height: 10%;"></div><span>M</span></div>
+                        <div class="barra-dia" data-dia="2"><div class="bar-fill" id="barra-dia-2" style="height: 10%;"></div><span>M</span></div>
+                        <div class="barra-dia" data-dia="3"><div class="bar-fill" id="barra-dia-3" style="height: 10%;"></div><span>J</span></div>
+                        <div class="barra-dia" data-dia="4"><div class="bar-fill" id="barra-dia-4" style="height: 10%;"></div><span>V</span></div>
+                        <div class="barra-dia" data-dia="5"><div class="bar-fill" id="barra-dia-5" style="height: 10%;"></div><span>S</span></div>
+                        <div class="barra-dia" data-dia="6"><div class="bar-fill" id="barra-dia-6" style="height: 10%;"></div><span>D</span></div>
+                    </div>
+                </div>
+
+                <!-- Contenedor en 2 columnas: Historial Reciente + Cajita ¿Sabías que? -->
+                <div class="historial-sabias-grid">
+                    <div class="historial-card">
+                        <h3>📜 Historial Reciente</h3>
+                        <ul id="lista-historial" class="lista-historial">
+                            <li class="historial-vacio">Aún no has registrado acciones hoy 🌿</li>
+                        </ul>
+                    </div>
+
+                    <aside class="sabias-que-card" aria-label="Dato ecológico del día">
+                        <div class="sabias-header">
+                            <span class="sabias-icono">💡</span>
+                            <h3>¿Sabías que...?</h3>
+                        </div>
+                        <span id="sabias-categoria" class="sabias-tag">Dato del día</span>
+                        <p id="sabias-texto" class="sabias-texto">Cargando dato ecológico...</p>
+                    </aside>
+                </div>
+
+                <!-- Gestión de Mascota y Cuenta -->
+                <div class="cuenta-footer">
+                    <button type="button" class="btn-link-peligro" onclick="liberarMascota()">🔄 Cambiar Mascota</button>
+                    <button type="button" class="btn-link-peligro" onclick="eliminarMiCuenta()">🗑️ Eliminar Cuenta</button>
+                    <button type="button" class="btn-cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</button>
+                </div>
+        </section>
+
+        <!-- 7. PANTALLA COMPLETA: RETOS SEMANALES -->
+        <section id="pantalla-retos" class="pantalla">
+            <div class="arcade-panel">
+                <div class="arcade-topbar">
+                    <button type="button" class="btn-volver" onclick="cargarDashboard()">⬅️ Volver</button>
+                    <h2>🏆 Retos Semanales</h2>
+                    <span id="retos-puntos" class="badge-puntos">🪙 0 Pts</span>
+                </div>
+
+                <p class="texto-secundario">Completa los 2 retos de esta semana registrando tus hábitos diarios para ganar Eco-Puntos extra.</p>
+
+                <div id="retos-grid-contenedor" class="retos-grid">
+                    <!-- Los 2 retos semanales en 2 columnas se renderizan aquí -->
+                </div>
+                <!-- Justo debajo de las tarjetas de retos -->
+               <div style="margin-top: 18px; width: 100%;">
+                   <button type="button" class="btn btn-primary" onclick="abrirModalAccion()">
+                     + Registrar Hábito Verde
+                   </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PANTALLA COMPLETA: COMUNIDAD -->
+        <section id="pantalla-comunidad" class="pantalla">
+            <div class="arcade-panel">
+                <div class="arcade-topbar">
+                    <button type="button" class="btn-volver" onclick="cargarDashboard()">⬅️ Volver</button>
+                    <h2>🌍 Comunidad</h2>
+                    <span id="comunidad-puntos" class="badge-puntos">🪙 0 Pts</span>
+                </div>
+
+                <p class="texto-secundario">Colabora con tu equipo ecológico para liderar la clasificación semanal.</p>
+
+                <div id="comunidad-contenido" class="comunidad-grid">
+                    <!-- Columna izquierda (Equipo y Retos grupales) + Columna derecha (HP y Top 3) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PANTALLA COMPLETA: ARCADE ECO -->
+        <section id="pantalla-juegos" class="pantalla">
+            <div class="arcade-panel">
+                <div class="arcade-topbar">
+                    <button type="button" class="btn-volver" onclick="cargarDashboard()">⬅️ Volver</button>
+                    <h2>🕹️ Eco Arcade</h2>
+                    <span id="arcade-puntos" class="badge-puntos">🪙 0 Pts</span>
+                </div>
+
+                <div id="juego-menu-principal">
+                    <p class="texto-secundario">Supera minijuegos ecológicos para ganar Eco-Puntos y alimentar a tu mascota.</p>
+                    <div class="juegos-lista">
+                        <div class="juego-item" onclick="seleccionarJuego('eco-tap')">
+                            <div class="juego-ico">🎯</div>
+                            <div class="juego-desc">
+                                <strong>Eco Tap (Reflejos)</strong>
+                                <span>Atrapa frutas y recursos. ¡Esquiva las bombas!</span>
+                            </div>
+                            <span>▶️</span>
+                        </div>
+                        <div class="juego-item" onclick="seleccionarJuego('eco-memory')">
+                            <div class="juego-ico">🃏</div>
+                            <div class="juego-desc">
+                                <strong>Eco Memory (Parejas)</strong>
+                                <span>Encuentra los pares en tableros progresivos.</span>
+                            </div>
+                            <span>▶️</span>
+                        </div>
+                        <div class="juego-item" onclick="seleccionarJuego('eco-simon')">
+                            <div class="juego-ico">🎵</div>
+                            <div class="juego-desc">
+                                <strong>Eco Ritmo (Secuencia)</strong>
+                                <span>Memoriza y repite el patrón de elementos naturales.</span>
+                            </div>
+                            <span>▶️</span>
+                        </div>
+                        <div class="juego-item" onclick="seleccionarJuego('eco-sort')">
+                            <div class="juego-ico">♻️</div>
+                            <div class="juego-desc">
+                                <strong>Eco Sort (Clasificador)</strong>
+                                <span>Clasifica residuos en Orgánico, Reciclable o Especial.</span>
+                            </div>
+                            <span>▶️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="juego-pantalla-inicio" style="display: none;">
+                    <div class="arcade-topbar">
+                        <button type="button" class="btn-volver" onclick="volverAMenuJuegos()">⬅️ Juegos</button>
+                        <h3 id="juego-titulo-seleccionado">Juego</h3>
+                    </div>
+                    <p id="juego-instrucciones-texto" class="texto-secundario"></p>
+                    <div id="juego-icono-preview" class="icono-destacado">🎮</div>
+                    <button type="button" class="btn btn-primary" onclick="iniciarPartidaJuego()">¡Iniciar Partida!</button>
+                </div>
+
+                <div id="juego-area-activa" style="display: none;">
+                    <div class="juego-hud">
+                        <span>Puntos: <b id="juego-puntuacion">0</b></span>
+                        <span>⏱️ <b id="juego-timer">30</b>s</span>
+                        <button type="button" class="btn-salir-juego" onclick="terminarPartida()">Salir</button>
+                    </div>
+                    <div id="juego-tablero-contenedor" class="tablero-juego"></div>
+                </div>
+            </div>
+        </section>
+    
+
+    <!-- PANTALLA EXCLUSIVA DE ADMINISTRADOR: CONSULTAS Y REPORTES -->
+  <section id="pantalla-admin" class="pantalla">
+    <div class="card-principal" style="max-width: 900px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+            <div>
+                <h2 style="margin: 0; color: #166534;">🛡️ Panel de Administración y Reportes</h2>
+                <p style="margin: 4px 0 0; font-size: 0.85rem; color: #5b7065;">Consulta global de usuarios, mascotas y hábitos en MongoDB</p>
+            </div>
+            <button type="button" onclick="mostrarPantalla('pantalla-dashboard')" class="eco-btn-secundario" style="flex: none; padding: 8px 16px;">
+                ← Volver al Dashboard
+            </button>
+        </div>
+
+        <!-- Tarjetas de Resumen Global -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px;">
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 14px; text-align: center;">
+                <strong id="admin-stat-usuarios" style="font-size: 1.4rem; color: #15803d;">0</strong>
+                <div style="font-size: 0.78rem; color: #475569;">Usuarios Registrados</div>
+            </div>
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; border-radius: 14px; text-align: center;">
+                <strong id="admin-stat-habitos" style="font-size: 1.4rem; color: #1d4ed8;">0</strong>
+                <div style="font-size: 0.78rem; color: #475569;">Hábitos Totales</div>
+            </div>
+            <div style="background: #fefce8; border: 1px solid #fef08a; padding: 12px; border-radius: 14px; text-align: center;">
+                <strong id="admin-stat-salud" style="font-size: 1.4rem; color: #a16207;">0 HP</strong>
+                <div style="font-size: 0.78rem; color: #475569;">Promedio de Salud</div>
+            </div>
+        </div>
+
+        <!-- Barra de Búsqueda, Filtros y Exportación -->
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <input 
+                type="text" 
+                id="admin-buscador" 
+                oninput="filtrarTablaAdmin()" 
+                placeholder="🔍 Buscar por correo o nombre de mascota..." 
+                style="flex: 2; min-width: 200px; padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 0.9rem;"
+            >
+            <select 
+                id="admin-filtro-especie" 
+                onchange="filtrarTablaAdmin()" 
+                style="flex: 1; min-width: 140px; padding: 10px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 0.9rem; background: #fff;"
+            >
+                <option value="todos">Todas las especies</option>
+                <option value="ajolote">🦎 Ajolote</option>
+                <option value="jaguar">🐆 Jaguar</option>
+                <option value="vaquita">🐬 Vaquita Marina</option>
+                <option value="sin_mascota">Sin adoptar</option>
+                <option value="salud_baja">⚠️ Salud baja (&lt; 80 HP)</option>
+            </select>
+            <button type="button" onclick="exportarPDFAdmin()" style="background: #15803d; color: #fff; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer;">
+               📥 Descargar PDF
+            </button>
+            <button type="button" onclick="imprimirReporteAdmin()" style="background: #0f172a; color: #fff; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer;">
+                🖨️ Imprimir / PDF
+            </button>
+        </div>
+
+        <!-- Tabla de Resultados -->
+        <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                <thead style="background: #f8fafc; color: #334155; border-bottom: 2px solid #e2e8f0;">
+                    <tr>
+                        <th style="padding: 10px 12px;">Correo</th>
+                        <th style="padding: 10px 12px;">Mascota</th>
+                        <th style="padding: 10px 12px;">Especie</th>
+                        <th style="padding: 10px 12px;">Nivel</th>
+                        <th style="padding: 10px 12px;">Salud (HP)</th>
+                        <th style="padding: 10px 12px;">Eco-Puntos</th>
+                        <th style="padding: 10px 12px;">Hábitos</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-tabla-cuerpo">
+                    <tr><td colspan="7" style="padding: 16px; text-align: center;">Cargando datos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </section>
+</div>
+
+    <!-- MODAL: REGISTRAR ACCIÓN VERDE -->
+    <div id="modal-accion" class="modal-backdrop" style="display: none;">
+        <div class="modal-box">
+            <h3>Registrar Hábito Ambiental</h3>
+            <p class="texto-secundario">Selecciona la acción sustentable y sube una foto como evidencia para validarla con IA:</p>
+            <form id="form-accion-verde" class="form">
+                <div class="form-group">
+                    <label for="select-accion">Actividad realizada:</label>
+                    <select id="select-accion">
+                        <option value="15|Usé bicicleta o caminé">🚴 Usé bicicleta o caminé (+15 HP)</option>
+                        <option value="10|Separé residuos orgánicos e inorgánicos">♻️ Separé residuos (+10 HP)</option>
+                        <option value="10|Usé botella o termo reutilizable">🥤 Usé termo reutilizable (+10 HP)</option>
+                        <option value="20|Planté o cuidé una planta/árbol">🌱 Planté o cuidé una planta (+20 HP)</option>
+                        <option value="15|Desconecté aparatos sin uso">🔌 Desconecté aparatos innecesarios (+15 HP)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="input-foto-evidencia">📸 Foto de Evidencia:</label>
+                    <input type="file" id="input-foto-evidencia" accept="image/*" required>
+                    <p id="estado-escaneo-ia" class="estado-ia"></p>
+                </div>
+                <div class="modal-botones">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalAccion()">Cancelar</button>
+                    <button type="submit" id="btn-submit-accion" class="btn btn-primary">Registrar ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: RESULTADO DE IMPACTO AMBIENTAL -->
+    <div id="modal-bienvenida" class="modal-backdrop" style="display: none;">
+        <div class="modal-box modal-resultado">
+            <h2>Tu Resultado Ambiental</h2>
+            <p class="texto-secundario">Tu mascota <strong id="modal-bienvenida-nombre"></strong> está lista para acompañarte.</p>
+
+            <div class="resultado-mascota-box">
+                <img id="modal-resultado-img" src="assets/ajolote.png" alt="Tu mascota">
+                <p class="resultado-sub">Tu impacto ambiental actual es:</p>
+                <div id="modal-impacto-nivel" class="nivel-impacto-badge">Nivel: Medio</div>
+            </div>
+
+            <div id="modal-recomendacion-caja" class="recomendacion-box">
+                <p id="modal-impacto-recomendacion">Tus hábitos demuestran que aún puedes mejorar.</p>
+            </div>
+
+            <p class="frase-cierre">Cada pequeño cambio cuenta</p>
+            <button type="button" class="btn btn-primary" onclick="cerrarBienvenidaEIrADashboard()">Continuar</button>
+        </div>
+    </div>
+
+    <!-- MODAL: TUTORIAL INTERACTIVO "¿CÓMO FUNCIONA?" -->
+    <div id="modal-tutorial" class="modal-backdrop" style="display: none;">
+        <div class="modal-box">
+            <h2>¿Cómo funciona ECOTCHi?</h2>
+            <p class="texto-secundario">Guía rápida para cuidar a tu especie y subir en la clasificación:</p>
+
+            <div class="tutorial-pasos">
+                <div class="paso-item">
+                    <strong>1. ❤️ Cuida su Salud (HP):</strong> Tu mascota inicia con hasta <b>200 HP</b> según tu cuestionario y pierde <b>-2 HP por cada hora</b> de inactividad.
+                </div>
+                <div class="paso-item">
+                    <strong>2. 📸 Hábitos Verdes con IA:</strong> Registra tus acciones ecológicas diarias subiendo una foto. La IA validará tu evidencia para recuperar <b>HP</b>, ganar <b>Eco-Puntos</b> y llenar tu gráfica semanal.
+                </div>
+                <div class="paso-item">
+                    <strong>3. 🛒 Tienda Eco y 🎮 Eco Arcade:</strong> Canjea tus Eco-Puntos por alimentos orgánicos que restauran HP o juega los 4 minijuegos ecológicos para conseguir puntos extra.
+                </div>
+                <div class="paso-item">
+                    <strong>4. 🏆 Retos Semanales:</strong> Cada lunes se activan <b>2 retos nuevos</b>. Registra los hábitos indicados en distintos días de la semana para reclamar recompensas especiales.
+                </div>
+                <div class="paso-item">
+                    <strong>5. 🌍 Comunidad por Equipos:</strong> Al elegir tu mascota te unes al <b>Equipo Ajolote</b>, <b>Vaquita Marina</b> o <b>Jaguar</b>. El Top 3 se calcula promediando la suma de <b>HP + Eco-Puntos</b> de todos los miembros del equipo.
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="cerrarTutorial()">¡Entendido!</button>
+        </div>
+    </div>
+
+    <!-- MODAL: TIENDA ECO -->
+    <div id="modal-tienda" class="modal-backdrop" style="display: none;">
+        <div class="modal-box">
+            <div class="arcade-topbar">
+                <h3>🏪 Tienda Eco</h3>
+                <button type="button" class="btn-cerrar-x" onclick="cerrarTienda()">✕</button>
+            </div>
+            <div class="saldo-tienda">Tus Eco-Puntos: <span class="badge-puntos">🪙 <span id="tienda-puntos-usuario">0</span> Pts</span></div>
+
+            <div class="tienda-items">
+                <div class="tienda-row">
+                    <div class="tienda-info">
+                        <span class="tienda-emoji">💧</span>
+                        <div><strong>Agua Purificada</strong><small>+10 HP</small></div>
+                    </div>
+                    <button type="button" class="btn-comprar" onclick="comprarAlimentoItem('agua')">10 Pts</button>
+                </div>
+                <div class="tienda-row">
+                    <div class="tienda-info">
+                        <span class="tienda-emoji">🍎</span>
+                        <div><strong>Manzana Orgánica</strong><small>+15 HP</small></div>
+                    </div>
+                    <button type="button" class="btn-comprar" onclick="comprarAlimentoItem('manzana')">15 Pts</button>
+                </div>
+                <div class="tienda-row">
+                    <div class="tienda-info">
+                        <span class="tienda-emoji">🥗</span>
+                        <div><strong>Super Ensalada Eco</strong><small>+35 HP</small></div>
+                    </div>
+                    <button type="button" class="btn-comprar" onclick="comprarAlimentoItem('ensalada')">30 Pts</button>
+                </div>
+            </div>
+            <button type="button" class="btn-cancelar" style="width: 100%; margin-top: 12px;" onclick="cerrarTienda()">Volver</button>
+        </div>
+    </div>
+
+    <!-- MODAL: NOTIFICACIÓN GENERAL -->
+    <div id="modal-notificacion" class="modal-backdrop" style="display: none;">
+        <div class="modal-box">
+            <div id="notif-icono" class="icono-destacado">✨</div>
+            <h3 id="notif-titulo">¡Excelente!</h3>
+            <p id="notif-mensaje" class="texto-secundario"></p>
+            <button type="button" class="btn btn-primary" onclick="cerrarNotificacion()">Continuar</button>
+        </div>
+    </div>
+    <!-- Modal Personalizado para Cambiar Nombre de Mascota -->
+<div id="modal-editar-nombre" class="eco-modal-overlay" style="display: none;">
+    <div class="eco-modal-card">
+        <div class="eco-modal-icono">✏️</div>
+        <h3 class="eco-modal-titulo">Renombrar Mascota</h3>
+        <p class="eco-modal-subtitulo">Elige un nombre especial (3 a 18 letras)</p>
+        
+        <div class="eco-input-grupo">
+            <input 
+                type="text" 
+                id="input-nuevo-nombre-mascota" 
+                maxlength="18" 
+                placeholder="Ej. Xochi, Balam..." 
+                autocomplete="off"
+            >
+            <span id="contador-letras-nombre" class="eco-contador">0 / 18</span>
+        </div>
+
+        <p id="error-inline-nombre" class="eco-error-inline" style="display: none;"></p>
+
+        <div class="eco-modal-botones">
+            <button type="button" id="btn-cancelar-nombre" class="eco-btn-secundario">Cancelar</button>
+            <button type="button" id="btn-guardar-nombre" class="eco-btn-primario">Guardar</button>
+        </div>
+    </div>
+</div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/api.js?v=5"></script>
+    <script src="js/app.js?v=5"></script>
+    <script src="js/juegos.js?v=5"></script>
+    <script src="js/retos.js?v=5"></script>
+    <script src="js/comunidad.js?v=5"></script>
+</body>
+</html>
