@@ -244,6 +244,39 @@ async function validarCorreoExistente(correo) {
     return { valido: true };
 }
 
+async function validarCorreoExistente(correo) {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!regex.test(correo)) {
+        return { valido: false, mensaje: 'El formato del correo electrónico no es válido.' };
+    }
+
+    const apiKey = process.env.EMAIL_VALIDATION_API_KEY;
+    if (!apiKey || apiKey === 'tu_api_key_de_abstract_aqui') {
+        return { valido: true };
+    }
+
+    try {
+        const url = `https://emailreputation.abstractapi.com/v1/?api_key=${apiKey}&email=${encodeURIComponent(correo)}`;
+        const respuesta = await fetch(url);
+        const datos = await respuesta.json();
+
+        const estado = datos.email_deliverability?.status;
+        const formatoValido = datos.email_deliverability?.is_format_valid;
+
+        if (estado === 'undeliverable' || formatoValido === false) {
+            return {
+                valido: false,
+                mensaje: 'Este correo electrónico no existe o no puede recibir mensajes.'
+            };
+        }
+
+        return { valido: true };
+    } catch (error) {
+        console.warn('⚠️ Error consultando Abstract API:', error.message);
+        return { valido: true };
+    }
+}
+
 exports.registrarUsuario = async (req, res) => {
     try {
         const { correo, password, confirmarPassword } = req.body;
