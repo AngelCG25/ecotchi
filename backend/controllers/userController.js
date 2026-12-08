@@ -251,7 +251,7 @@ async function validarCorreoExistente(correo) {
     }
 
     const apiKey = process.env.EMAIL_VALIDATION_API_KEY;
-    if (!apiKey || apiKey === 'tu_api_key_de_abstract_aqui') {
+    if (!apiKey || apiKey === 'ffbac90426e04a9096a7e18777') {
         return { valido: true };
     }
 
