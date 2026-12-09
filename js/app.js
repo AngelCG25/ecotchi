@@ -316,6 +316,14 @@ function cerrarSesion() {
     cambiarTabAuth('login');
     mostrarPantalla('pantalla-auth');
 }
+// Selección y Cuestionario
+function seleccionarMascota(tipo) {
+    mascotaSeleccionadaTemp = tipo;
+    localStorage.setItem('mascotaSeleccionadaTemp', tipo);
+    const inputNombre = document.getElementById('input-nombre-mascota');
+    if (inputNombre) inputNombre.value = '';
+    mostrarPantalla('pantalla-nombre');
+}
 
 const PALABRAS_PROHIBIDAS_MASCOTA = [
     'puto', 'puta', 'pendejo', 'pendeja', 'cabron', 'cabrona', 'verga', 'vergazo',
