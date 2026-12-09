@@ -32,7 +32,7 @@ function seleccionarJuego(tipo) {
     document.getElementById('juego-area-activa').style.display = 'none';
 
     const info = {
-        'eco-tap': { t: 'Eco Tap (Reflejos)', d: '¡Toca rápidamente las frutas y agua! Evita las bombas (💣).', i: '🎯' },
+        'eco-tap': { t: 'Eco Tap (Reflejos)', d: 'Utiliza tus reflejos y evita las bombas (💣).', i: '🎯' },
         'eco-memory': { t: 'Eco Memory (Parejas)', d: 'Encuentra las parejas de recursos ecológicos antes de que acabe el tiempo.', i: '🃏' },
         'eco-simon': { t: 'Eco Ritmo (Secuencia)', d: 'Observa el patrón de elementos naturales y repítelo en el mismo orden.', i: '🎵' },
         'eco-sort': { t: 'Eco Sort (Clasificador)', d: 'Clasifica cada residuo en Orgánico, Reciclable o Especial.', i: '♻️' }
