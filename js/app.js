@@ -175,16 +175,57 @@ function cerrarModalAccion() {
 }
 
 // Tienda
+function filtrarProductosTienda(puntosActuales) {
+    const contenedorItems = document.querySelector('#modal-tienda .tienda-items');
+    if (!contenedorItems) return;
+
+    const filas = contenedorItems.querySelectorAll('.tienda-row');
+    let productosDisponibles = 0;
+
+    filas.forEach(fila => {
+        const boton = fila.querySelector('.btn-comprar');
+        const precio = boton ? parseInt(boton.textContent, 10) : 0;
+
+        if (puntosActuales >= precio) {
+            fila.style.display = '';
+            productosDisponibles++;
+        } else {
+            fila.style.display = 'none';
+        }
+    });
+
+    let mensajeSinPuntos = document.getElementById('mensaje-sin-puntos-tienda');
+    if (productosDisponibles === 0) {
+        if (!mensajeSinPuntos) {
+            mensajeSinPuntos = document.createElement('p');
+            mensajeSinPuntos.id = 'mensaje-sin-puntos-tienda';
+            mensajeSinPuntos.style.textAlign = 'center';
+            mensajeSinPuntos.style.padding = '16px 8px';
+            mensajeSinPuntos.style.opacity = '0.8';
+            mensajeSinPuntos.textContent = 'Aún no tienes suficientes Eco-Puntos para comprar alimentos. ¡Completa misiones para ganar más!';
+            contenedorItems.appendChild(mensajeSinPuntos);
+        }
+        mensajeSinPuntos.style.display = 'block';
+    } else if (mensajeSinPuntos) {
+        mensajeSinPuntos.style.display = 'none';
+    }
+}
+
 async function abrirTienda() {
     if (!usuarioActualId) return;
     const res = await apiObtenerUsuario(usuarioActualId);
     if (res.ok && res.usuario) {
+        const puntos = res.usuario.ecoPuntos || 0;
         const elemPuntos = document.getElementById('tienda-puntos-usuario');
-        if (elemPuntos) elemPuntos.textContent = res.usuario.ecoPuntos || 0;
+        if (elemPuntos) elemPuntos.textContent = puntos;
+
+        filtrarProductosTienda(puntos);
+
         const modal = document.getElementById('modal-tienda');
         if (modal) modal.style.display = 'flex';
     }
 }
+
 function cerrarTienda() {
     const modal = document.getElementById('modal-tienda');
     if (modal) modal.style.display = 'none';
@@ -195,6 +236,9 @@ async function comprarAlimentoItem(itemKey) {
     if (res.ok) {
         const elemPuntos = document.getElementById('tienda-puntos-usuario');
         if (elemPuntos) elemPuntos.textContent = res.ecoPuntos;
+
+        filtrarProductosTienda(res.ecoPuntos);
+
         mostrarAlertaEco('¡Mascota Alimentada!', res.mensaje, '😋', () => cargarDashboard());
     } else {
         mostrarAlertaEco('Aviso', res.mensaje || 'No fue posible realizar la compra.', '⚠️');
