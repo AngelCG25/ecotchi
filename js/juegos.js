@@ -212,23 +212,40 @@ function iniciarEcoSimon(contenedor) {
 
     contenedor.innerHTML = `
         <div>
-            <p id="simon-status" style="font-size: 13px; font-weight: bold; margin-bottom: 10px;">Observa el patrón...</p>
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 200px; margin: 0 auto;">
-                ${botones.map(b => `<div class="simon-btn" data-id="${b.id}" style="height: 85px; background: ${b.color}; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 36px; cursor: pointer; opacity: 0.85;">${b.emoji}</div>`).join('')}
+            <p id="simon-status" style="font-size: 14px; font-weight: bold; margin-bottom: 12px;">Observa el patrón...</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 220px; margin: 0 auto;">
+                ${botones.map(b => `<div class="simon-btn" data-id="${b.id}" style="height: 92px; background: ${b.color}; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; opacity: 0.35; filter: brightness(0.75); border: 4px solid transparent; transition: all 0.12s ease;">${b.emoji}</div>`).join('')}
             </div>
         </div>`;
 
     const elems = contenedor.querySelectorAll('.simon-btn');
     const iluminar = (id) => new Promise(res => {
-        elems[id].style.opacity = '1';
-        elems[id].style.transform = 'scale(1.06)';
-        setTimeout(() => { elems[id].style.opacity = '0.85'; elems[id].style.transform = 'scale(1)'; setTimeout(res, 150); }, 320);
+        const btn = elems[id];
+        const color = botones[id].color;
+
+        btn.style.opacity = '1';
+        btn.style.filter = 'brightness(1.35)';
+        btn.style.transform = 'scale(1.12)';
+        btn.style.borderColor = '#FFFFFF';
+        btn.style.boxShadow = `0 0 24px ${color}, 0 0 12px #FFFFFF`;
+        btn.style.zIndex = '2';
+
+        setTimeout(() => {
+            btn.style.opacity = '0.36';
+            btn.style.filter = 'brightness(0.75)';
+            btn.style.transform = 'scale(1)';
+            btn.style.borderColor = 'transparent';
+            btn.style.boxShadow = 'none';
+            btn.style.zIndex = '1';
+            setTimeout(res, 200);
+        }, 420);
     });
 
     const siguienteRonda = async () => {
         bloqueado = true;
         secuencia.push(Math.floor(Math.random() * 4));
         document.getElementById('simon-status').textContent = '👀 Memoriza la secuencia...';
+        await new Promise(r => setTimeout(r, 350));
         for (const id of secuencia) await iluminar(id);
         bloqueado = false;
         paso = 0;
@@ -246,7 +263,7 @@ function iniciarEcoSimon(contenedor) {
                     scoreJuego += 10;
                     nivelActual++;
                     actualizarMarcadorHUD();
-                    setTimeout(siguienteRonda, 450);
+                    setTimeout(siguienteRonda, 500);
                 }
             } else {
                 bloqueado = true;
