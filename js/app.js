@@ -257,17 +257,20 @@ function cerrarSesion() {
     detenerAnimacionMuerto();
     detenerAnimacionTriste();
     localStorage.clear();
+
+    // Limpia todos los campos de correo, contraseña y formularios de la pantalla de inicio de sesión
+    const pantallaAuth = document.getElementById('pantalla-auth');
+    if (pantallaAuth) {
+        pantallaAuth.querySelectorAll('form').forEach(form => form.reset());
+        pantallaAuth.querySelectorAll('input').forEach(input => {
+            if (input.type !== 'submit' && input.type !== 'button') {
+                input.value = '';
+            }
+        });
+    }
+
     cambiarTabAuth('login');
     mostrarPantalla('pantalla-auth');
-}
-
-// Selección y Cuestionario
-function seleccionarMascota(tipo) {
-    mascotaSeleccionadaTemp = tipo;
-    localStorage.setItem('mascotaSeleccionadaTemp', tipo);
-    const inputNombre = document.getElementById('input-nombre-mascota');
-    if (inputNombre) inputNombre.value = '';
-    mostrarPantalla('pantalla-nombre');
 }
 
 const PALABRAS_PROHIBIDAS_MASCOTA = [
